@@ -1,0 +1,19 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { Aspects, Colors, Fonts, PageLayout, Radii, TokensPage, TypeScale } from "./TokenBlocks";
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Усі токени дизайн-системи в одному місці: кольори за ролями, шрифти, шкала тексту, радіуси, пропорції картинок і розкладка сторінки. Значення живуть лише в `@theme` у `src/app/globals.css`; ця сторінка їх читає, а не копіює, тому після зміни `@theme` вона оновлюється сама.
+
+<Unstyled>
+<TokensPage>
+  <Colors />
+  <Fonts />
+  <TypeScale />
+  <Radii />
+  <Aspects />
+  <PageLayout />
+</TokensPage>
+</Unstyled>

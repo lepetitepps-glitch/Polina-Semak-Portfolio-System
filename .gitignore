@@ -42,3 +42,6 @@ next-env.d.ts
 
 # project documents (kept local, not published)
 /docs/
+
+*storybook.log
+storybook-static
