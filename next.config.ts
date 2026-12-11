@@ -4,6 +4,13 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Next.js не віддає index.html для адреси теки, а відносні шляхи Storybook
+  // ламаються без кінцевого файла: ведемо /storybook прямо на index.html.
+  async redirects() {
+    return [
+      { source: "/storybook", destination: "/storybook/index.html", permanent: false },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
