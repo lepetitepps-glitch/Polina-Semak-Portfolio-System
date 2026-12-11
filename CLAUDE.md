@@ -116,7 +116,12 @@
 
 ## Компоненти
 
-_Заповнимо далі._
+Кожен компонент лежить у `src/components/<Назва>/`, поруч з історією `<Назва>.stories.tsx` (одна історія з Controls і docs). Дивитись у Storybook: `npm run storybook`, розділ Components.
+
+| Компонент | Файл | Варіанти й стани |
+|---|---|---|
+| `Button` | `src/components/Button/Button.tsx` | `primary` (на `accent`, текст `surface`, контраст 6,06:1) і `secondary` (межа `ink-muted`); розміри `md`, `lg`; hover, focus, disabled через `aria-disabled` + пояснення `disabledReason` (`aria-describedby`) |
+| `FormField` | `src/components/FormField/FormField.tsx` | текстове поле з підписом над ним; межа `ink-muted`; hover, focus, заповнене, помилка (`danger`, іконка, текст під полем), disabled. Помилки на синьому (`danger-on-accent`) ще немає |
 
 ## Правила
 
