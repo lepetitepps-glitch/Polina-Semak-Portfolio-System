@@ -88,6 +88,24 @@
 
 Кроки: 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8 у класах). Інших значень у макеті не використовуємо: округлюємо до найближчого кроку.
 
+### Назви в коді
+
+Токени оголошені в блоці `@theme` у [src/app/globals.css](src/app/globals.css), шрифти підключені в [src/app/fonts.ts](src/app/fonts.ts). Стандартні кольори, розміри тексту й радіуси Tailwind скинуті: класи на кшталт `bg-white`, `text-sm`, `text-blue-600` нічого не роблять.
+
+| Група | Змінні в `@theme` | Класи |
+|---|---|---|
+| Кольори | `--color-canvas`, `--color-surface`, `--color-line`, `--color-accent`, `--color-ink`, `--color-ink-muted`, `--color-danger`, `--color-danger-on-accent`, `--color-ink-muted-dark`, `--color-line-dark` | `bg-canvas`, `text-ink`, `border-line`, `text-danger` тощо |
+| Шрифти | `--font-sans`, `--font-mono`, `--font-hand` | `font-sans`, `font-mono`, `font-hand` |
+| Розміри тексту | `--text-caption`, `--text-ui`, `--text-small`, `--text-body`, `--text-lead`, `--text-title`, `--text-heading`, `--text-page`, `--text-display`, `--text-proof`, `--text-hand` (кожен з `--line-height`, `--letter-spacing`, `--font-weight`) | `text-caption`, `text-heading` тощо |
+| Радіуси | `--radius-control`, `--radius-card`, `--radius-full` | `rounded-control`, `rounded-card`, `rounded-full` |
+| Пропорції | `--aspect-cover`, `--aspect-screen`, `--aspect-wide`, `--aspect-phone`, `--aspect-portrait` | `aspect-cover` тощо |
+| Лише для сторінок | `--container-page`, `--spacing-section`, `--spacing-section-compact` | `max-w-page`, `py-section`, `py-section-compact` |
+
+- Мітки mono: `text-caption font-mono uppercase`; номер: `text-caption font-mono font-medium`.
+- На екрані вужчому за 768 px `title`, `heading`, `page`, `display`, `proof` і обидва секційні відступи самі беруть мобільні значення з макета. Клас у компоненті той самий.
+- Колір `white` не використовуємо: текст на кнопці `accent` має клас `text-surface`.
+- Inter у макеті замінює задуманий Inter Tight. Homemade Apple підключений лише з латиницею (кирилиці в цього шрифту немає).
+
 ### Розміри сторінки
 
 | Роль | Значення |

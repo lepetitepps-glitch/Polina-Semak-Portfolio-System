@@ -1,1 +1,136 @@
 @import "tailwindcss";
+
+/*
+  Токени дизайн-системи. Єдине місце, де живуть значення.
+  Джерело: макет Figma «Polina Semak Portfolio Website».
+  Відступи не оголошені: беремо лише кроки 8, 12, 16, 24, 32 px
+  (у класах числа 2, 3, 4, 6, 8: p-2, p-3, p-4, p-6, p-8).
+*/
+@theme {
+  /* Кольори. Стандартну палітру Tailwind скидаємо. */
+  --color-*: initial;
+  --color-canvas: #e9e7e2; /* фон сторінки */
+  --color-surface: #f4f3ef; /* картки, поля; текст на синьому й темному */
+  --color-line: #c9c6bf; /* розділювачі, рамки карток (декор, не межа поля) */
+  --color-accent: #1d3bff;
+  --color-ink: #111110; /* текст; фон темних секцій */
+  --color-ink-muted: #63605a;
+  --color-danger: #b3261e; /* помилка на світлому: текст і межа поля. Запропоновано, у макеті немає */
+  --color-danger-on-accent: #ffd0c8; /* помилка у формі на синьому. Запропоновано, у макеті немає */
+  --color-ink-muted-dark: #a8a59e; /* приглушений текст на темному */
+  --color-line-dark: #3a3936; /* лінії на темному */
+
+  /* Розміри тексту: розмір, висота рядка, трекінг (em = % з Figma / 100), жирність.
+     Стандартні розміри скидаємо. Моноширинний шрифт, великі літери й номер
+     (жирність 500) додаються класами font-mono, uppercase, font-medium. */
+  --text-*: initial;
+
+  --text-caption: 0.8125rem; /* 13 px, mono */
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.02em;
+  --text-caption--font-weight: 400;
+
+  --text-ui: 1rem; /* 16 px: меню, кнопки, посилання */
+  --text-ui--line-height: 1.2;
+  --text-ui--letter-spacing: -0.01em;
+  --text-ui--font-weight: 500;
+
+  --text-small: 1rem; /* 16 px */
+  --text-small--line-height: 1.5;
+  --text-small--letter-spacing: -0.01em;
+  --text-small--font-weight: 400;
+
+  --text-body: 1.125rem; /* 18 px */
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: -0.015em;
+  --text-body--font-weight: 400;
+
+  --text-lead: 1.25rem; /* 20 px */
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.015em;
+  --text-lead--font-weight: 400;
+
+  --text-title: 1.5rem; /* 24 px, на мобільному 20 px */
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.025em;
+  --text-title--font-weight: 600;
+
+  --text-heading: 2.75rem; /* 44 px, на мобільному 32 px */
+  --text-heading--line-height: 1.05;
+  --text-heading--letter-spacing: -0.04em;
+  --text-heading--font-weight: 600;
+
+  --text-page: 4.5rem; /* 72 px, на мобільному 40 px */
+  --text-page--line-height: 0.98;
+  --text-page--letter-spacing: -0.045em;
+  --text-page--font-weight: 600;
+
+  --text-display: 6rem; /* 96 px, на мобільному 44 px */
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.05em;
+  --text-display--font-weight: 600;
+
+  --text-proof: 8.375rem; /* 134 px, на мобільному 83 px */
+  --text-proof--line-height: 1;
+  --text-proof--letter-spacing: -0.06em;
+  --text-proof--font-weight: 600;
+
+  --text-hand: 1.375rem; /* 22 px, рукописний акцент */
+  --text-hand--line-height: 1.5;
+  --text-hand--letter-spacing: 0em;
+  --text-hand--font-weight: 400;
+
+  /* Радіуси. Кути в макеті прямі, але токени оголошені. Стандартні скидаємо. */
+  --radius-*: initial;
+  --radius-control: 0px; /* кнопки, поля */
+  --radius-card: 0px; /* картки */
+  --radius-full: 50%; /* лише мітка-виніс (коло) */
+
+  /* Пропорції картинок. Стандартні (aspect-video тощо) лишаємо. */
+  --aspect-cover: 8 / 5; /* обкладинка картки */
+  --aspect-screen: 16 / 9; /* скріншоти робіт */
+  --aspect-wide: 21 / 10; /* широкі екрани в кейсі */
+  --aspect-phone: 9 / 19.5; /* екран телефону */
+  --aspect-portrait: 4 / 5; /* портрет */
+
+  /* Лише для сторінок (розкладка секцій), не для компонентів. */
+  --container-page: 1440px; /* ширина контенту; на екрані 1920 поля по 240 px */
+  --spacing-section: 140px; /* відстань між великими секціями (Home) */
+  --spacing-section-compact: 112px; /* те саме на сторінці кейсу */
+}
+
+/* Шрифти. Змінні --font-inter, --font-plex-mono, --font-homemade-apple
+   задає next/font (src/app/fonts.ts) на <html>, тому тут inline. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-hand: var(--font-homemade-apple), cursive;
+}
+
+/* Мобільні значення з макета (екран 402 px). Змінюємо самі токени,
+   тому класи в компонентах ті самі: text-heading, py-section тощо.
+   Поріг 48rem (768 px) вибраний як стандартний md-поріг Tailwind. */
+@media (width < 48rem) {
+  :root {
+    --text-title: 1.25rem; /* 20 px */
+    --text-title--line-height: 1.25;
+    --text-title--letter-spacing: -0.02em;
+
+    --text-heading: 2rem; /* 32 px */
+    --text-heading--line-height: 1.08;
+    --text-heading--letter-spacing: -0.035em;
+
+    --text-page: 2.5rem; /* 40 px */
+    --text-page--line-height: 1.02;
+    --text-page--letter-spacing: -0.04em;
+
+    --text-display: 2.75rem; /* 44 px */
+    --text-display--line-height: 0.98;
+    --text-display--letter-spacing: -0.045em;
+
+    --text-proof: 5.1875rem; /* 83 px */
+
+    --spacing-section: 72px;
+    --spacing-section-compact: 72px;
+  }
+}
