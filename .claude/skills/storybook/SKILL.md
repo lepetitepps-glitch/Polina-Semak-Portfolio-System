@@ -18,11 +18,13 @@ Storybook показує токени й компоненти дизайн-си�
 
 Цей розділ описує токени саме цього проєкту. Якщо назви тут не збігаються з `@theme`, правдою вважай `@theme` і скажи студенту, що розділ треба оновити.
 
-- Кольори: `canvas` (фон сторінки), `surface` (картки й поля), `line` (декоративні лінії й рамки карток), `accent`, `ink`, `ink-muted`, `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `text-ink`, `text-ink-muted`, `text-danger`, `border-danger`.
+- Кольори: `canvas` (фон сторінки), `surface` (картки й поля; текст на синьому й темному), `line` (декоративні лінії й рамки карток), `accent`, `ink` (текст; фон темних секцій), `ink-muted` (приглушений текст), `danger` (помилка на світлому), `danger-on-accent` (помилка у формі на синьому), `ink-muted-dark` (приглушений текст на темному), `line-dark` (лінії на темному). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `text-accent`, `text-ink`, `bg-ink`, `text-ink-muted`, `text-danger`, `border-danger`, `bg-danger-on-accent`, `text-ink-muted-dark`, `border-line-dark`. Кольору `white` немає: текст на кнопці `accent` має клас `text-surface`.
 - Межа поля форми й кнопки без заливки: `ink-muted` (контраст не менше 3:1), не `line`.
-- Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
-- Розміри тексту: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
-- Пропорції картинок: `aspect-cover` (обкладинка картки) та інші `--aspect-*` з `@theme`.
+- Радіуси: `rounded-control` (кнопки, поля) і `rounded-card` (картки) обидва нульові, бо кути в макеті прямі; `rounded-full` лише для мітки-виносу (коло).
+- Розміри тексту: `text-caption`, `text-ui`, `text-small`, `text-body`, `text-lead`, `text-title`, `text-heading`, `text-page`, `text-display`, `text-proof`, `text-hand`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`). Мітки mono: `text-caption font-mono uppercase`, номер: `text-caption font-mono font-medium`. На екрані вужчому за 768 px `text-title`, `text-heading`, `text-page`, `text-display` і `text-proof` самі беруть мобільні значення.
+- Пропорції картинок: `aspect-cover` (обкладинка картки), `aspect-screen` (скріншоти робіт), `aspect-wide` (широкі екрани в кейсі), `aspect-phone` (екран телефону), `aspect-portrait` (портрет).
+- Шрифти: `font-sans` (Inter), `font-mono` (IBM Plex Mono), `font-hand` (Homemade Apple, лише латиниця). Підключені в `fonts.ts` поруч із layout.
+- Токени розкладки (лише для сторінок, не для компонентів): `max-w-page` (ширина контенту), `py-section` і `py-section-compact` (відстань між великими секціями; на мобільному обидва 72 px).
 - Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
 
 Усе, що є в історіях, документації й компонентах, будується тільки з цього. Заборонено: hex і rgb, стандартні класи Tailwind поза системою (`bg-blue-600`, `text-sm`), значення в квадратних дужках (`p-[13px]`, `h-[150px]`), відступи поза набором. Після скидання стандартної палітри класи `text-white`, `bg-black`, `bg-white` і подібні мовчки перестають працювати: Tailwind не повідомляє про невідомий клас. Тому після кожної зміни перевіряй, що в коді немає класів, яких немає в `@theme`. Якщо історії чи документації потрібен елемент, якого немає в системі, не вигадуй його: перелічи, чого бракує, і запитай студента.
