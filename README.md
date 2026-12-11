@@ -7,4 +7,4 @@ npm install
 npm run dev
 ```
 
-Project documents are in [`docs/`](docs/).
+Project documents live in `docs/`, kept local and not published.
