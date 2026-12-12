@@ -104,6 +104,7 @@
 - Мітки mono: `text-caption font-mono uppercase`; номер: `text-caption font-mono font-medium`.
 - На екрані вужчому за 768 px `title`, `heading`, `page`, `display`, `proof` і обидва секційні відступи самі беруть мобільні значення з макета. Клас у компоненті той самий.
 - Колір `white` не використовуємо: текст на кнопці `accent` має клас `text-surface`.
+- Проміжні розміри display для вузьких екранів: `text-display-sm` (56 px, від 480 px), `text-display-md` (72 px, від 640 px), `text-display-fluid` (плавно від 44 до 96 px, від 768 px; лише для першого екрана Home). Точка зламу `xs` = 480 px.
 - Inter у макеті замінює задуманий Inter Tight. Homemade Apple підключений лише з латиницею (кирилиці в цього шрифту немає).
 
 ### Розміри сторінки

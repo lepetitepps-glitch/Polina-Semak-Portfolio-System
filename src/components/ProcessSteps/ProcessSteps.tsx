@@ -19,7 +19,7 @@ export function ProcessSteps({
 }: ProcessStepsProps) {
   return (
     <div className="flex flex-col gap-6">
-      <div className="hidden grid-cols-5 gap-6 md:grid">
+      <div className="hidden grid-cols-5 gap-6 xl:grid">
         <p
           className="border-b border-line pb-2 text-caption font-mono uppercase text-ink-muted"
           style={{ gridColumn: `span ${firstPhaseCount}` }}
@@ -33,7 +33,7 @@ export function ProcessSteps({
           ({phases[1]})
         </p>
       </div>
-      <ol className="grid gap-6 md:grid-cols-5">
+      <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {steps.map((step, index) => (
           <li key={step.title} className="flex flex-col gap-3 border-l border-accent pl-3 pb-6">
             <span className="text-caption font-mono font-medium text-accent">

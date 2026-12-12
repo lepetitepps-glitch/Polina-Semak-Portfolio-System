@@ -88,7 +88,7 @@ export default function Home() {
                 </p>
                 <VancouverClock tone="accent" timeZone={site.timeZone} />
               </div>
-              <SandTitle className="text-display xs:text-display-sm sm:text-display-md md:text-heading lg:text-page xl:text-display">
+              <SandTitle className="text-display xs:text-display-sm sm:text-display-md md:text-display-fluid">
                 Great architecture <br className="max-md:hidden" />
                 deserves a website <br className="max-md:hidden" />
                 that proves it
