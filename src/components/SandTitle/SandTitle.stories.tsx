@@ -48,7 +48,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="bg-accent p-8 md:p-16">
+      <div className="bg-accent p-8">
         <Story />
       </div>
     ),

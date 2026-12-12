@@ -115,7 +115,7 @@ export function ContactForm({
         {status === "failed" && (
           <>
             The form could not send this.{" "}
-            <a href={fallback} className="inline-flex items-center gap-2 underline underline-offset-4">
+            <a href={fallback} className="inline-flex items-center gap-2 underline underline-offset-4 outline-offset-2 hover:no-underline focus-visible:outline-2 focus-visible:outline-surface">
               Send it as an email instead <Arrow />
             </a>
           </>

@@ -36,7 +36,7 @@ export function SiteHeader({
       <div className="relative mx-auto flex max-w-page items-center justify-between gap-4 py-4">
         <Link
           href="/"
-          className={`whitespace-nowrap text-ui font-sans outline-offset-2 focus-visible:outline-2 ${onAccent ? "focus-visible:outline-surface" : "focus-visible:outline-ink"}`}
+          className={`whitespace-nowrap text-ui font-sans underline-offset-4 outline-offset-2 hover:underline focus-visible:outline-2 ${onAccent ? "focus-visible:outline-surface" : "focus-visible:outline-ink"}`}
         >
           {name}
         </Link>

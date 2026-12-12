@@ -100,13 +100,14 @@ export function ProjectShot({
           <span
             key={marker.note}
             data-marker={index + 1}
-            className="group/marker absolute opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100 motion-reduce:transition-none"
+            tabIndex={interactive ? 0 : undefined}
+            className="group/marker absolute opacity-0 outline-offset-2 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100 group-focus-within/shot:opacity-100 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-ink motion-reduce:transition-none"
             style={{ left: `${marker.x}%`, top: `${marker.y}%` }}
           >
             <CalloutMarker number={index + 1} />
             <span
               role="tooltip"
-              className={`pointer-events-none absolute top-full z-10 mt-2 hidden w-64 border border-line bg-surface p-3 text-small text-ink group-hover/marker:block ${marker.x > 50 ? "right-0" : "left-0"}`}
+              className={`pointer-events-none absolute top-full z-10 mt-2 hidden w-64 border border-line bg-surface p-3 text-small text-ink group-hover/marker:block group-focus-visible/marker:block ${marker.x > 50 ? "right-0" : "left-0"}`}
             >
               {marker.note}
             </span>
