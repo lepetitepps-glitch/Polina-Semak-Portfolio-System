@@ -93,17 +93,17 @@
 }
 
 [data-live] .morph-divider::after {
-  width: 34px;
-  height: 34px;
-  border: 1.5px solid var(--color-surface);
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--color-surface);
   border-radius: 50%;
   background: var(--color-accent);
 }
 
 [data-live] .morph-divider::before {
   z-index: 1;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   background: var(--color-surface);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10' fill='none' stroke='black' stroke-width='1.4'%3E%3Cpath d='M1 5h16M5 1 1 5l4 4M13 1l4 4-4 4'/%3E%3C/svg%3E")
     center / 18px 10px no-repeat;

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /** Діаметр у px і наскільки ближче бачить картинка всередині. */
-const SIZE = 72;
+const SIZE = 64;
 const ZOOM = 1.08;
 /** Яку частку шляху до курсора лупа проходить за кадр: м'яке відставання. */
 const FOLLOW = 0.18;

@@ -132,7 +132,7 @@ export function TypeScale() {
 const radii = [
   { name: "rounded-control", note: "кнопки, поля", tile: "rounded-control aspect-cover", variable: "--radius-control" },
   { name: "rounded-card", note: "картки", tile: "rounded-card aspect-cover", variable: "--radius-card" },
-  { name: "rounded-full", note: "лише мітка-виніс", tile: "rounded-full aspect-square", variable: "--radius-full" },
+  { name: "rounded-full", note: "лише мітка-виніс і лупа", tile: "rounded-full aspect-square", variable: "--radius-full" },
 ];
 
 export function Radii() {

@@ -6,7 +6,7 @@ export interface CalloutMarkerProps {
   style?: React.CSSProperties;
 }
 
-/** Мітка-виніс: коло з номером. Єдине місце, де вживається `rounded-full`. Декоративна, пояснення дає текст поруч. */
+/** Мітка-виніс: коло з номером. Разом із лупою (`ProjectShot`) єдине місце, де вживається `rounded-full`. Декоративна, пояснення дає текст поруч. */
 export function CalloutMarker({ number, className = "", style }: CalloutMarkerProps) {
   return (
     <span

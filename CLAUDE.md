@@ -74,7 +74,7 @@
 |---|---|
 | `rounded-control` (кнопки, поля) | 0 |
 | `rounded-card` (картки) | 0 |
-| `rounded-full` (лише мітка-виніс Callout marker, коло 30 px) | 50% |
+| `rounded-full` (лише мітка-виніс Callout marker і лупа над скріншотом: два кола) | 50% |
 
 ### Пропорції картинок
 
@@ -101,7 +101,7 @@
 | Розміри тексту | `--text-caption`, `--text-ui`, `--text-small`, `--text-body`, `--text-lead`, `--text-title`, `--text-heading`, `--text-page`, `--text-display`, `--text-proof`, `--text-hand` (кожен з `--line-height`, `--letter-spacing`, `--font-weight`) | `text-caption`, `text-heading` тощо |
 | Радіуси | `--radius-control`, `--radius-card`, `--radius-full` | `rounded-control`, `rounded-card`, `rounded-full` |
 | Пропорції | `--aspect-cover`, `--aspect-screen`, `--aspect-wide`, `--aspect-phone`, `--aspect-portrait` | `aspect-cover` тощо |
-| Лише для сторінок | `--container-page`, `--spacing-section`, `--spacing-section-compact` | `max-w-page`, `py-section`, `py-section-compact` |
+| Лише для сторінок і оболонок сторінки | `--container-page`, `--spacing-section`, `--spacing-section-compact` | `max-w-page`, `py-section`, `py-section-compact` |
 
 - Мітки mono: `text-caption font-mono uppercase`; номер: `text-caption font-mono font-medium`.
 - На екрані вужчому за 768 px `title`, `heading`, `page`, `display`, `proof` і обидва секційні відступи самі беруть мобільні значення з макета. Клас у компоненті той самий.
@@ -135,6 +135,10 @@
 | `ContactForm` | `src/components/ContactForm/ContactForm.tsx` | форма заявки на синьому з станами sending, failed, sent; сервер `src/app/api/contact/route.ts` (потрібна змінна `RESEND_API_KEY`) |
 
 ## Правила
+
+- Токени розкладки (`max-w-page`, `py-section`) дозволені лише в оболонках сторінки: `Section`, `PageHead`, `SiteHeader`, `SiteFooter`. В інших компонентах їх немає.
+- Технічні розміри ефектів лишаються в коді як є, вони не належать до системи: виліт полотна «піску» (96 px у `SandTitle`), ширина плаваючих блоків (`w-64` у підказці маркера й відкритому меню), крок розмірних ліній. Лупа 64 px, ручка Morph 32 px.
+- Токени, додані до макета: `text-display-sm`, `text-display-md`, `text-display-fluid`, `text-marker`, `font-marker`, точка зламу `xs` (480 px). Затверджені як частина системи.
 
 - Тексти й дрібні дизайнерські рішення беремо з попереднього сайту `polina-semak-portfolio` (теки `~/Desktop/Portfolio`, `lib/site.ts`); якщо вони розходяться з Figma, перемагає він. Спільні тексти живуть у `src/lib/site.ts`.
 - Креслярська сітка: утиліти `blueprint-grid`, `blueprint-grid-on-accent`, `blueprint-grid-on-ink` у `globals.css` (прозорість токенів-кольорів, не нові кольори).

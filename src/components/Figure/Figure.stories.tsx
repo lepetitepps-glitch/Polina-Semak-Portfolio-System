@@ -45,7 +45,7 @@ const meta = {
   args: {
     number: 2,
     caption: "Who we serve: homeowners, developers and businesses, each on its own row.",
-    children: <div className="h-48 border border-line bg-surface" />,
+    children: <div className="aspect-screen w-full border border-line bg-surface" />,
   },
 } satisfies Meta<typeof Figure>;
 
