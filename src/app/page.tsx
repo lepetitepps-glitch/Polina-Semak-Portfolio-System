@@ -79,8 +79,8 @@ export default function Home() {
       {/* 01 Перший екран: синій, із сіткою. Єдина суцільно синя секція разом із заявкою внизу. */}
       <section className="overflow-x-clip blueprint-grid-on-accent bg-accent px-4 py-section text-surface md:px-8">
         <div className="mx-auto flex max-w-page flex-col gap-8">
-          <div className="grid gap-8 xl:grid-cols-12">
-            <div className="flex flex-col gap-6 xl:col-span-7">
+          <div className="grid gap-8 md:grid-cols-12">
+            <div className="flex flex-col gap-6 md:col-span-7">
               <div className="flex flex-wrap items-center gap-6">
                 <p className="flex gap-3 text-caption font-mono uppercase">
                   <span className="font-medium">01</span>
@@ -88,7 +88,7 @@ export default function Home() {
                 </p>
                 <VancouverClock tone="accent" timeZone={site.timeZone} />
               </div>
-              <SandTitle className="text-display">
+              <SandTitle className="text-display md:text-heading lg:text-page xl:text-display">
                 Great architecture <br className="max-md:hidden" />
                 deserves a website <br className="max-md:hidden" />
                 that proves it
@@ -101,7 +101,7 @@ export default function Home() {
                 Let’s talk about your website
               </Button>
             </div>
-            <div className="flex w-full max-w-md flex-col gap-3 xl:col-span-5 xl:max-w-none">
+            <div className="flex flex-col gap-3 md:col-span-5">
               <p className="font-hand text-hand" aria-hidden="true" data-write="load">
                 hi, it’s me →
               </p>
