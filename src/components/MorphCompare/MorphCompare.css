@@ -1,0 +1,188 @@
+/* Порівняння «каркас → сайт». Лише розкладка й рух, кольори з токенів (accent, surface, ink-muted). */
+
+.morph {
+  position: relative;
+  aspect-ratio: 830 / 510;
+  overflow: hidden;
+  background: var(--color-canvas);
+}
+
+.morph-wire {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.morph-wire img:first-child {
+  flex: none;
+  width: 100%;
+  height: auto;
+}
+
+.morph-wire img:last-child {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+/* Без ефекту прокрутки два етапи ділять кадр навпіл. */
+.morph-site {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 50%);
+}
+
+.morph-site picture,
+.morph-site img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.morph-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--color-accent);
+}
+
+.morph-hint,
+.morph-range {
+  display: none;
+}
+
+/* Живий режим: каркас на весь кадр, сайт заїжджає справа за синьою лінією. --line: де вона стоїть. */
+[data-live] {
+  --line: 1;
+}
+
+[data-live] .morph-site {
+  overflow: hidden;
+  clip-path: none;
+  translate: calc(var(--line) * 100%) 0;
+  will-change: translate;
+}
+
+[data-live] .morph-site > * {
+  translate: calc(var(--line) * -100%) 0;
+  will-change: translate;
+}
+
+[data-live] .morph-divider {
+  left: 0;
+  width: 100%;
+  border-left: 1px solid var(--color-accent);
+  background: none;
+  translate: calc(var(--line) * 100%) 0;
+  will-change: translate;
+}
+
+/* Ручка на лінії: коло accent із межею surface і намальованими стрілками (маска, колір стрілок surface). */
+[data-live] .morph-divider::after,
+[data-live] .morph-divider::before {
+  content: "";
+  position: absolute;
+  top: 24%;
+  left: 0;
+  translate: calc(var(--line) * -100%) -50%;
+}
+
+[data-live] .morph-divider::after {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+[data-live] .morph-divider::before {
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  background: var(--color-surface);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10' fill='none' stroke='black' stroke-width='1.4'%3E%3Cpath d='M1 5h16M5 1 1 5l4 4M13 1l4 4-4 4'/%3E%3C/svg%3E")
+    center / 18px 10px no-repeat;
+}
+
+[data-live] .morph-hint {
+  display: block;
+  position: absolute;
+  left: 12px;
+  top: 21%;
+  padding: 8px 12px;
+  background: var(--color-surface);
+  transition: opacity 250ms ease-out;
+}
+
+[data-live]:not([data-touch]) .morph:hover .morph-hint,
+[data-live][data-taken] .morph-hint {
+  opacity: 0;
+}
+
+.morph-with-finger,
+[data-touch] .morph-with-mouse {
+  display: none;
+}
+
+[data-touch] .morph-with-finger {
+  display: inline;
+}
+
+/* Невидимий повзунок поверх картинки: для клавіатури й читача екрана. */
+[data-live] .morph-range {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+[data-touch] .morph-range {
+  pointer-events: none;
+}
+
+[data-touch] .morph {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+[data-touch] .morph img {
+  pointer-events: none;
+}
+
+[data-live] .morph:has(.morph-range:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 8px;
+}
+
+[data-live] .morph-labels span {
+  color: var(--color-ink-muted);
+  transition: color 250ms ease-out;
+}
+
+[data-live][data-stage="wire"] .morph-labels span:nth-child(1),
+[data-live][data-stage="site"] .morph-labels span:nth-child(2) {
+  color: var(--color-accent);
+}
+
+@media (width < 48rem) {
+  .morph {
+    aspect-ratio: 362 / 222;
+  }
+
+  [data-live] .morph-divider::after,
+  [data-live] .morph-divider::before {
+    width: 32px;
+    height: 32px;
+  }
+}

@@ -16,8 +16,11 @@ const meta = {
 
 | Параметр | Значення | За замовчуванням |
 |---|---|---|
-| \`variant\` | \`primary\`, \`secondary\` | \`primary\` |
+| \`variant\` | \`primary\`, \`secondary\`, \`inverse\`, \`inverse-outline\` | \`primary\` |
 | \`size\` | \`md\`, \`lg\` | \`md\` |
+| \`arrow\` | стрілка після тексту | \`false\` |
+| \`href\` | кнопка стає посиланням (\`#cases\`, \`/work\`, \`mailto:\`) | немає |
+| \`fullWidthOnMobile\` | на телефоні на всю ширину | \`false\` |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledReason\` | текст пояснення під кнопкою | немає |
 
@@ -27,6 +30,7 @@ const meta = {
 
 - **primary**: заливка \`accent\`, текст \`surface\`. Контраст тексту до фону близько 6,1:1 (потрібно не менше 4,5:1).
 - **secondary**: без заливки, межа \`ink-muted\` (контраст до \`canvas\` не менше 3:1), текст \`ink\`.
+- **inverse** (на синьому \`accent\`): заливка \`surface\`, текст \`accent\`. **inverse-outline**: без заливки, межа й текст \`surface\`; hover: заливка \`surface\`. Focus: контур \`surface\`.
 - **hover**: фон \`ink\`, текст \`surface\`, у обох варіантів.
 - **focus** (Tab): контур \`ink\` завтовшки 2 px з відступом, видно на фоні \`canvas\`.
 - **disabled**: фон і межа \`line\`, текст \`ink-muted\`. Кнопка стоїть через \`aria-disabled\`, тому лишається у фокусі й не спрацьовує на клік. Під нею з'являється пояснення (\`disabledReason\`), зв'язане через \`aria-describedby\`.
@@ -34,7 +38,7 @@ const meta = {
 
 ### Токени
 
-Кольори: \`accent\`, \`surface\`, \`ink\`, \`ink-muted\`, \`line\`. Текст: \`text-ui\` (кнопка), \`text-small\` (пояснення), \`font-sans\`. Радіус: \`rounded-control\`. Відступи: кроки 8, 12, 16, 24, 32 px.
+Кольори: \`accent\`, \`surface\`, \`ink\`, \`ink-muted\`, \`line\`. Стрілка: \`Arrow\` (у тій самій теці). Текст: \`text-ui\` (кнопка), \`text-small\` (пояснення), \`font-sans\`. Радіус: \`rounded-control\`. Відступи: кроки 8, 12, 16, 24, 32 px.
 
 ### Коли використовувати
 
@@ -54,7 +58,8 @@ import { Button } from "@/components/Button/Button";
     },
   },
   argTypes: {
-    variant: { control: "select", options: ["primary", "secondary"] },
+    variant: { control: "select", options: ["primary", "secondary", "inverse", "inverse-outline"] },
+    arrow: { control: "boolean" },
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
   },
@@ -62,9 +67,17 @@ import { Button } from "@/components/Button/Button";
     children: "Написати мені",
     variant: "primary",
     size: "md",
+    arrow: false,
     disabled: false,
     disabledReason: "Заповніть усі поля форми",
   },
+  decorators: [
+    (Story, context) => (
+      <div className={`p-8 ${String(context.args.variant).startsWith("inverse") ? "bg-accent" : "bg-canvas"}`}>
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Button>;
 
 export default meta;

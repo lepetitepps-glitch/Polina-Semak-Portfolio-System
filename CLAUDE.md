@@ -120,14 +120,21 @@
 
 | Компонент | Файл | Варіанти й стани |
 |---|---|---|
-| `Button` | `src/components/Button/Button.tsx` | `primary` (на `accent`, текст `surface`, контраст 6,06:1) і `secondary` (межа `ink-muted`); розміри `md`, `lg`; hover, focus, disabled через `aria-disabled` + пояснення `disabledReason` (`aria-describedby`) |
-| `FormField` | `src/components/FormField/FormField.tsx` | текстове поле з підписом над ним; межа `ink-muted`; hover, focus, заповнене, помилка (`danger`, іконка, текст під полем), disabled. Помилки на синьому (`danger-on-accent`) ще немає |
+| `Button` | `src/components/Button/Button.tsx` | `primary` (на `accent`, текст `surface`, контраст 6,06:1), `secondary` (межа `ink-muted`), `inverse` і `inverse-outline` (для синього фону); розміри `md`, `lg`; `arrow`, `href` (кнопка-посилання), `fullWidthOnMobile`; hover, focus, disabled через `aria-disabled` + пояснення `disabledReason` (`aria-describedby`) |
+| `FormField` | `src/components/FormField/FormField.tsx` | текстове поле з підписом над ним; межа `ink-muted`; hover, focus, заповнене, помилка (`danger`, іконка, текст під полем), disabled; `tone="accent"` для синього фону (помилка `danger-on-accent`); `multiline` для textarea |
 | `WorkCard` | `src/components/WorkCard/WorkCard.tsx` | клікабельна картка роботи: обкладинка (`aspect-cover`, картинка імпортується з `src/assets`), назва, короткий опис; `rounded-card`; hover (рамка `ink`), focus (контур `ink`) |
-| `Navigation` | `src/components/Navigation/Navigation.tsx` | меню сайту; пункт: default, hover (`accent`), focus (контур `ink`), активний (підкреслення, `aria-current`); нижче 768 px згортається в кнопку, відкрите меню поверх контенту, закривається Escape |
+| `Navigation` | `src/components/Navigation/Navigation.tsx` | меню сайту; пункт з кодом аркуша (`A-02`): default, hover (`accent`), focus (контур `ink`), активний (підкреслення, `aria-current`); `tone="accent"` для синього фону; нижче 1024 px згортається в кнопку, відкрите меню поверх контенту, закривається Escape |
+| `SiteHeader`, `SiteFooter` | `src/components/SiteHeader/`, `src/components/SiteFooter/` | шапка (логотип, `Navigation`, головна кнопка; `tone` `canvas` або `accent`) і футер «Sheet index» |
+| `Section`, `PageHead`, `TitleBlock` | `src/components/Section/`, `PageHead/`, `TitleBlock/` | розкладка: секція з полем-міткою (`canvas`, `ink`, `accent`), верх внутрішньої сторінки з креслярською сіткою, штамп аркуша |
+| `ProjectShot`, `WorkEntry`, `Figure`, `Photo` | `src/components/ProjectShot/` тощо | скріншот роботи (чорно-білий, колір при наведенні, мітки рішень, розмірні лінії, лупа за мишею, окремий кадр `mobile` для телефона), запис про роботу для сторінки Work, ілюстрація кейсу з підписом, особисте фото |
+| `SandTitle`, `MorphCompare`, `ScrollEffects` | `src/components/SandTitle/` тощо | ефекти старого сайту: заголовок із піску (WebGL; суцільний при «зменшити рух»), порівняння каркас → сайт (мишею, свайпом, клавіатурою), поява при прокрутці й колір на телефоні (позначки `data-reveal-group`, `data-still`, `data-draw`, `data-focus`, `data-scroll-colour`) |
+| `ProofNumber`, `RowList`, `ProcessSteps`, `PackageCard`, `ConceptNote`, `CalloutMarker`, `TextLink`, `VancouverClock` | `src/components/<Назва>/` | блок доказу, нумеровані рядки, кроки процесу, картка пакета, примітка про концептний проєкт, мітка-виніс, текстове посилання, годинник |
+| `ContactForm` | `src/components/ContactForm/ContactForm.tsx` | форма заявки на синьому з станами sending, failed, sent; сервер `src/app/api/contact/route.ts` (потрібна змінна `RESEND_API_KEY`) |
 
 ## Правила
 
-_Заповнимо далі._
+- Тексти й дрібні дизайнерські рішення беремо з попереднього сайту `polina-semak-portfolio` (теки `~/Desktop/Portfolio`, `lib/site.ts`); якщо вони розходяться з Figma, перемагає він. Спільні тексти живуть у `src/lib/site.ts`.
+- Креслярська сітка: утиліти `blueprint-grid`, `blueprint-grid-on-accent`, `blueprint-grid-on-ink` у `globals.css` (прозорість токенів-кольорів, не нові кольори).
 
 ## Посилання
 
