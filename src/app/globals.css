@@ -70,6 +70,20 @@
   --text-display--letter-spacing: -0.05em;
   --text-display--font-weight: 600;
 
+  /* Проміжні розміри display для вузького планшета (480-767 px), де колонка ще одна:
+     між 44 px телефона й 44 px двоколонкового екрана. Мобільні значення їх не чіпають. */
+  --text-display-sm: 3.5rem; /* 56 px, від 480 px */
+  --text-display-sm--line-height: 0.98;
+  --text-display-sm--letter-spacing: -0.045em;
+  --text-display-sm--font-weight: 600;
+
+  --text-display-md: 4.5rem; /* 72 px, від 640 px */
+  --text-display-md--line-height: 0.98;
+  --text-display-md--letter-spacing: -0.045em;
+  --text-display-md--font-weight: 600;
+
+  --breakpoint-xs: 30rem; /* 480 px */
+
   --text-proof: 8.375rem; /* 134 px, на мобільному 83 px */
   --text-proof--line-height: 1;
   --text-proof--letter-spacing: -0.06em;
