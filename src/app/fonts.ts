@@ -1,4 +1,4 @@
-import { Homemade_Apple, IBM_Plex_Mono, Inter } from "next/font/google";
+import { Homemade_Apple, IBM_Plex_Mono, Inter, Nanum_Pen_Script } from "next/font/google";
 
 // Шрифти підключені один раз тут. Їх імпортують layout і (далі) Storybook.
 // Змінні --font-* підхоплює @theme у globals.css (font-sans, font-mono, font-hand).
@@ -26,5 +26,13 @@ export const homemadeApple = Homemade_Apple({
   variable: "--font-homemade-apple",
 });
 
-// Класи зі змінними трьох шрифтів: їх ставлять на <html> (у Storybook на обгортку історій).
-export const fontVariables = `${inter.variable} ${plexMono.variable} ${homemadeApple.variable}`;
+// Великий «маркерний» рукопис: лише для великого числа в блоці доказу (як на попередньому сайті).
+export const nanumPen = Nanum_Pen_Script({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-nanum-pen",
+});
+
+// Класи зі змінними чотирьох шрифтів: їх ставлять на <html> (у Storybook на обгортку історій).
+export const fontVariables = `${inter.variable} ${plexMono.variable} ${homemadeApple.variable} ${nanumPen.variable}`;

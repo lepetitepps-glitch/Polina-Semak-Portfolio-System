@@ -10,26 +10,17 @@ export interface ProofNumberProps {
   children?: ReactNode;
 }
 
-/** Блок доказу: велике число в овалі, намальованому від руки, і пояснення праворуч над синьою лінією. */
+/** Блок доказу: велике число, написане маркером трохи вгору (воно «пишеться», коли з'являється в кадрі), і пояснення над синьою лінією. */
 export function ProofNumber({ value, title, note }: ProofNumberProps) {
   return (
-    <div className="grid items-center gap-8 xl:grid-cols-12">
-      <p className="relative inline-flex self-start px-6 py-3 text-proof text-ink xl:col-span-5">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 400 140"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-full text-accent"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-        >
-          <path d="M60 22C140 4 300 6 366 36C398 52 392 98 344 116C262 142 110 138 44 108C6 90 10 44 74 20" />
-        </svg>
-        <span className="relative">{value}</span>
+    <div className="flex flex-col items-stretch gap-6 lg:flex-row lg:items-center lg:gap-8">
+      <p
+        data-draw=""
+        className="w-fit flex-none -rotate-6 px-6 py-4 font-marker text-marker whitespace-nowrap text-accent text-stroke-canvas"
+      >
+        {value}
       </p>
-      <div className="flex flex-col gap-3 border-t border-accent pt-6 xl:col-span-7">
+      <div className="flex min-w-0 flex-1 flex-col gap-3 border-t border-accent pt-6">
         <h2 className="text-title">{title}</h2>
         {note && <p className="text-caption font-mono uppercase text-ink-muted">({note})</p>}
       </div>

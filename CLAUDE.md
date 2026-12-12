@@ -44,6 +44,7 @@
 | `font-sans` | Inter (у макеті Inter замінює задуманий Inter Tight) |
 | `font-mono` | IBM Plex Mono |
 | `font-hand` | Homemade Apple |
+| `font-marker` | Nanum Pen Script (лише велике число в блоці доказу; як на попередньому сайті) |
 
 ### Розміри тексту
 
@@ -62,6 +63,7 @@
 | `text-page` (заголовок сторінки) | 72 / 0,98 / −4,5% / 600 (40 / 1,02 / −4%) |
 | `text-display` | 96 / 0,95 / −5% / 600 (44 / 0,98 / −4,5%) |
 | `text-proof` (велике число) | 134 / 1,0 / −6% / 600 (83 / 1,0 / −6%) |
+| `text-marker` (число-маркер у блоці доказу, `font-marker`) | 232 / 0,8 / 0 / 400 (148) |
 | `text-hand` (рукописний акцент) | 22 / 1,5 / 0 / 400 |
 
 Назви `text-ui`, `text-small`, `text-title`, `text-page`, `text-proof`, `text-hand` додані до п'яти назв зі скіла storybook (caption, body, lead, heading, display).
