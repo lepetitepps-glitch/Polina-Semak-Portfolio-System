@@ -71,3 +71,22 @@ export const clearpathDecisions = [
   "Navigation by the visitor's question: feasibility, services, projects",
   "A contact button after every key block, down the whole page",
 ] as const;
+
+/**
+ * Відгуки замовників для Home. УВАГА: це заглушки, не справжні відгуки.
+ * Заміни на фрази людей, які погодилися підписатися своїм іменем (див. план проєкту), і лише тоді публікуй.
+ */
+export const testimonials = [
+  {
+    title: "[Client name 1], [role, studio]",
+    text: "[Placeholder: replace with a real quote from a client who agreed to be named.]",
+  },
+  {
+    title: "[Client name 2], [role, studio]",
+    text: "[Placeholder: replace with a real quote from a client who agreed to be named.]",
+  },
+  {
+    title: "[Client name 3], [role, studio]",
+    text: "[Placeholder: replace with a real quote from a client who agreed to be named.]",
+  },
+] as const;

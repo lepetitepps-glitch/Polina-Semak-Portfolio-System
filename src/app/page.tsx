@@ -12,7 +12,7 @@ import { Section } from "@/components/Section/Section";
 import { TextLink } from "@/components/TextLink/TextLink";
 import { TitleBlock } from "@/components/TitleBlock/TitleBlock";
 import { VancouverClock } from "@/components/VancouverClock/VancouverClock";
-import { aboutText, clearpathDecisions, packages, processSteps, site } from "@/lib/site";
+import { aboutText, clearpathDecisions, packages, processSteps, site, testimonials } from "@/lib/site";
 import { RfiSection } from "./RfiSection";
 
 import clearpath from "@/assets/images/clearpath-home.jpg";
@@ -119,11 +119,11 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <TitleBlock sheet="A-01 · 01/09" tone="accent" />
+          <TitleBlock sheet="A-01 · 01/10" tone="accent" />
         </div>
       </section>
 
-      <Section number="02" label="Proof" sheet="A-01 · 02/09">
+      <Section number="02" label="Proof" sheet="A-01 · 02/10">
         <ProofNumber
           value="~20%"
           title="more inquiries reported by Tustan Locksmith after my redesign"
@@ -131,7 +131,7 @@ export default function Home() {
         />
       </Section>
 
-      <Section id="cases" number="03" label="Work" sheet="A-01 · 03/09">
+      <Section id="cases" number="03" label="Work" sheet="A-01 · 03/10">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 className="text-heading">ClearPath Architecture</h2>
           <p className="flex flex-wrap gap-3 text-caption font-mono uppercase">
@@ -175,7 +175,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section number="04" label="Why" sheet="A-01 · 04/09" tone="ink">
+      <Section number="04" label="Why" sheet="A-01 · 04/10" tone="ink">
         <div className="flex flex-col gap-3">
           <h2 className="text-heading">
             What stops studios <br className="max-md:hidden" />
@@ -188,7 +188,7 @@ export default function Home() {
         <RowList items={problems} tone="ink" />
       </Section>
 
-      <Section number="05" label="Work" sheet="A-01 · 05/09">
+      <Section number="05" label="Work" sheet="A-01 · 05/10">
         <div className="grid items-center gap-8 md:grid-cols-10">
           <div className="flex flex-col gap-6 md:col-span-4">
             <p className="flex flex-wrap gap-3 text-caption font-mono uppercase">
@@ -215,7 +215,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section number="06" label="Process" sheet="A-01 · 06/09">
+      <Section number="06" label="Process" sheet="A-01 · 06/10">
         <h2 className="text-heading">How I work</h2>
         <ProcessSteps steps={processSteps} />
         <MorphCompare
@@ -227,7 +227,7 @@ export default function Home() {
         />
       </Section>
 
-      <Section number="07" label="Services" sheet="A-01 · 07/09">
+      <Section number="07" label="Services" sheet="A-01 · 07/10">
         <h2 className="text-heading">What I offer</h2>
         <RowList
           aside="value"
@@ -253,7 +253,7 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section number="08" label="About" sheet="A-01 · 08/09">
+      <Section number="08" label="About" sheet="A-01 · 08/10">
         <div className="grid gap-8 md:grid-cols-10">
           <Photo
             src={gallery}
@@ -274,7 +274,17 @@ export default function Home() {
         </div>
       </Section>
 
-      <RfiSection number="09" sheet="A-01 · 09/09" variant="home" />
+      <Section number="09" label="Reviews" sheet="A-01 · 09/10">
+        <h2 className="text-heading">What clients say</h2>
+        <RowList items={testimonials} />
+        <div>
+          <Button href="/contact" arrow fullWidthOnMobile>
+            Write to me
+          </Button>
+        </div>
+      </Section>
+
+      <RfiSection number="10" sheet="A-01 · 10/10" variant="home" />
     </>
   );
 }
